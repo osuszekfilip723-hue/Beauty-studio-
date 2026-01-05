@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Karolina Siedlińska Beauty Studio — Jaworzno</title>
+  <meta name="description" content="Karolina Siedlińska Beauty Studio — zabiegi beauty, rezerwacje wizyt, kontakt. Jaworzno." />
+  <style>
+    :root{
+      --bg:#fbfbfd;
+      --card:#ffffff;
+      --text:#15151d;
+      --muted:#5f6370;
+      --accent:#c9b37e;     /* soft luxury gold */
+      --accent2:#d9d9df;    /* pearl gray */
+      --border:rgba(10,10,20,.10);
+      --shadow: 0 14px 34px rgba(10,10,20,.10);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background:
+        radial-gradient(900px 520px at 10% -10%, rgba(201,179,126,.20), transparent 60%),
+        radial-gradient(900px 520px at 90% 0%, rgba(217,217,223,.40), transparent 55%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.45;
+    }
+    a{color:inherit}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    .nav{
+      position:sticky;top:0;z-index:10;
+      backdrop-filter: blur(10px);
+      background: rgba(251,251,253,.80);
+      border-bottom:1px solid var(--border);
+    }
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}
+    .logo{
+      width:38px;height:38px;border-radius:12px;
+      background: linear-gradient(135deg, rgba(201,179,126,1), rgba(217,217,223,1));
+      box-shadow: var(--shadow);
+    }
+    .links{display:flex;gap:10px;flex-wrap:wrap}
+    .links a{
+      text-decoration:none;
+      color:var(--muted);
+      padding:10px 12px;border-radius:12px;
+      border:1px solid transparent;
+    }
+    .links a:hover{color:var(--text);border-color:var(--border);background:rgba(10,10,20,.02)}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      border:1px solid var(--border);
+      background: linear-gradient(135deg, rgba(201,179,126,.22), rgba(217,217,223,.35));
+      color:var(--text);
+      padding:10px 14px;border-radius:14px;
+      text-decoration:none;
+      box-shadow: 0 8px 18px rgba(10,10,20,.08);
+      cursor:pointer;
+    }
+    .btn:hover{border-color:rgba(10,10,20,.18)}
+    header{padding:44px 0 22px}
+    .hero{
+      display:grid;
+      grid-template-columns: 1.3fr .9fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    .card{
+      background: rgba(255,255,255,.90);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      padding:22px;
+      box-shadow: var(--shadow);
+    }
+    .hero h1{font-size:44px;line-height:1.05;margin:0 0 10px}
+    .sub{color:var(--muted);max-width:56ch;margin:0 0 18px}
+    .hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+    .pillrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .pill{
+      font-size:13px;
+      color:var(--muted);
+      border:1px solid var(--border);
+      background:rgba(10,10,20,.02);
+      padding:8px 10px;
+      border-radius:999px;
+    }
+    section{padding:26px 0}
+    h2{font-size:26px;margin:0 0 12px}
+    .muted{color:var(--muted)}
+    .grid2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+      align-items:start;
+    }
+    .contact-list{display:grid;gap:10px}
+    .contact-item{
+      display:flex;justify-content:space-between;gap:10px;align-items:center;
+      padding:12px 14px;border-radius:16px;
+      border:1px solid var(--border);
+      background:rgba(10,10,20,.02);
+    }
+    .tag{
+      font-size:12px;color:var(--muted);
+      border:1px solid var(--border);
+      padding:5px 8px;border-radius:999px;
+      background:rgba(10,10,20,.02);
+      display:inline-block;
+    }
+    .formgrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    label{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
+    input, select, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(10,10,20,.02);
+      color:var(--text);
+      outline:none;
+    }
+    textarea{min-height:110px;resize:vertical}
+    input:focus, select:focus, textarea:focus{border-color: rgba(201,179,126,.70)}
+    .full{grid-column:1 / -1}
+    .notice{
+      font-size:13px;color:var(--muted);
+      border:1px dashed rgba(10,10,20,.18);
+      background:rgba(10,10,20,.01);
+      padding:12px 14px;border-radius:16px;
+      margin-top:10px;
+    }
+    .map{
+      width:100%;
+      height:340px;
+      border:1px solid var(--border);
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow: var(--shadow);
+    }
+    footer{
+      padding:26px 0 40px;
+      color:var(--muted);
+      border-top:1px solid var(--border);
+      margin-top:20px;
+    }
+    .small{font-size:13px}
+
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr}
+      .grid2{grid-template-columns:1fr}
+      .formgrid{grid-template-columns:1fr}
+      .hero h1{font-size:38px}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>Karolina Siedlińska Beauty Studio</div>
+      </div>
+      <div class="links">
+        <a href="#oferta">Oferta</a>
+        <a href="#rezerwacje">Rezerwacje</a>
+        <a href="#kontakt">Kontakt</a>
+      </div>
+      <a class="btn" href="#rezerwacje">Umów wizytę</a>
+    </div>
+  </div>
+
+  <header>
+    <div class="container hero">
+      <div class="card">
+        <h1>White luxury. Soft beauty. ✨</h1>
+        <p class="sub">
+          Profesjonalne podejście, spokojna atmosfera i dopracowane efekty.
+          Umów wizytę telefonicznie lub wyślij prośbę o termin online.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="#oferta">Zobacz ofertę</a>
+          <a class="btn" href="#rezerwacje">Poproś o termin</a>
+          <a class="btn" href="#kontakt">Zadzwoń</a>
+        </div>
+
+        <div class="pillrow">
+          <span class="pill">Jaworzno • Wygoda 41</span>
+          <span class="pill">8:00–21:00</span>
+          <span class="pill">Indywidualne podejście</span>
+          <span class="pill">Aftercare & wskazówki</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 10px">Szybki kontakt</h2>
+        <div class="contact-list">
+          <div class="contact-item">
+            <span class="muted">Telefon</span>
+            <a href="tel:+48796640207">796 640 207</a>
+          </div>
+          <div class="contact-item">
+            <span class="muted">SMS</span>
+            <a href="sms:+48796640207">Wyślij SMS</a>
+          </div>
+          <div class="contact-item">
+            <span class="muted">WhatsApp</span>
+            <a href="https://wa.me/48796640207" target="_blank" rel="noreferrer">Napisz</a>
+          </div>
+          <div class="contact-item">
+            <span class="muted">Godziny</span>
+            <span>Codziennie 8:00–21:00</span>
+          </div>
+        </div>
+        <p class="muted small" style="margin:12px 0 0">
+          Jeśli chcesz, dodamy link do Instagrama/Facebooka oraz przycisk „Zarezerwuj” do Booksy/Fresha.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section id="oferta">
+      <h2>Oferta</h2>
+      <p class="muted">
+        Tu wpisz swoje usługi (np. brwi/rzęsy/paznokcie/zabiegi pielęgnacyjne). Cennik uzupełnimy później.
+      </p>
+
+      <div class="grid2">
+        <div class="card">
+          <h3 style="margin:0 0 10px">Usługi (przykład)</h3>
+          <ul style="margin:0; padding-left:18px; color:var(--muted)">
+            <li>Stylizacja brwi <span class="tag">konsultacja</span></li>
+            <li>Stylizacja rzęs <span class="tag">dobór efektu</span></li>
+            <li>Zabiegi pielęgnacyjne <span class="tag">indywidualnie</span></li>
+            <li>Makijaż okolicznościowy <span class="tag">na zapytanie</span></li>
+          </ul>
+          <div class="notice" style="margin-top:14px">
+            <b>Cennik:</b> ceny ustalane indywidualnie — zależnie od usługi, czasu i potrzeb.
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 10px">Co warto dodać</h3>
+          <ul style="margin:0; padding-left:18px; color:var(--muted)">
+            <li>Galeria prac (before/after)</li>
+            <li>Opinie klientek (np. 3 cytaty + link do Google)</li>
+            <li>Regulamin rezerwacji (spóźnienia/odwołania)</li>
+            <li>Pakiety / promocje sezonowe</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="rezerwacje">
+      <h2>Rezerwacje (prośba o termin)</h2>
+      <p class="muted">
+        Formularz poniżej otworzy wiadomość SMS (najprostsze i działa od razu). Możemy też zrobić wersję wysyłającą maila albo podpiąć Booksy.
+      </p>
+
+      <div class="card">
+        <form id="bookingForm">
+          <div class="formgrid">
+            <div>
+              <label for="name">Imię i nazwisko</label>
+              <input id="name" name="name" required placeholder="np. Anna Kowalska" />
+            </div>
+            <div>
+              <label for="phone">Telefon kontaktowy</label>
+              <input id="phone" name="phone" required placeholder="np. 796 000 000" />
+            </div>
+
+            <div>
+              <label for="service">Interesuje mnie</label>
+              <select id="service" name="service" required>
+                <option value="" selected disabled>Wybierz usługę…</option>
+                <option>Brwi</option>
+                <option>Rzęsy</option>
+                <option>Zabieg pielęgnacyjny</option>
+                <option>Makijaż</option>
+                <option>Inne (opis w uwagach)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="date">Preferowana data</label>
+              <input id="date" name="date" type="date" required />
+            </div>
+
+            <div>
+              <label for="time">Preferowana godzina</label>
+              <input id="time" name="time" type="time" required />
+            </div>
+
+            <div class="full">
+              <label for="notes">Uwagi</label>
+              <textarea id="notes" name="notes" placeholder="np. jaki efekt, czy to pierwsza wizyta, alergie itp."></textarea>
+            </div>
+
+            <div class="full" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+              <button class="btn" type="submit">Wyślij prośbę SMS</button>
+              <span class="muted small">Odpowiemy i potwierdzimy termin.</span>
+            </div>
+          </div>
+
+          <div class="notice">
+            <b>Tip:</b> jeśli chcesz mniej „no-shows”, dodaj krótki zapis:
+            „Odwołania prosimy min. 24h wcześniej.”
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="kontakt">
+      <h2>Kontakt</h2>
+
+      <div class="grid2">
+        <div class="card">
+          <h3 style="margin:0 0 10px">Dane</h3>
+          <div class="contact-list">
+            <div class="contact-item">
+              <span class="muted">Adres</span>
+              <span>Wygoda 41, 43-608 Jaworzno</span>
+            </div>
+            <div class="contact-item">
+              <span class="muted">Telefon</span>
+              <a href="tel:+48796640207">796 640 207</a>
+            </div>
+            <div class="contact-item">
+              <span class="muted">Godziny</span>
+              <span>Codziennie 8:00–21:00</span>
+            </div>
+          </div>
+          <p class="muted small" style="margin:12px 0 0">
+            Chcesz przyciski do social? Wstawimy linki do IG/FB (podaj nazwy).
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 10px">Mapa</h3>
+          <div class="map">
+            <iframe
+              title="Mapa — Karolina Siedlińska Beauty Studio"
+              width="100%" height="100%" style="border:0"
+              loading="lazy" allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=Wygoda%2041,%2043-608%20Jaworzno&output=embed">
+            </iframe>
+          </div>
+          <p class="muted small" style="margin:12px 0 0">
+            Jeśli to ma być dokładny pin (z wizytówki Google), podeślij link do Google Maps — podmienię embed.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="small">© <span id="year"></span> Karolina Siedlińska Beauty Studio</div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Booking request via SMS draft (easy + works immediately)
+    const form = document.getElementById("bookingForm");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+
+      const msg =
+        `Dzień dobry! Chciałabym umówić wizytę.\n` +
+        `Imię i nazwisko: ${data.name}\n` +
+        `Mój numer: ${data.phone}\n` +
+        `Usługa: ${data.service}\n` +
+        `Preferowana data: ${data.date}\n` +
+        `Preferowana godzina: ${data.time}\n` +
+        `Uwagi: ${data.notes || "(brak)"}\n`;
+
+      const phone = "+48796640207";
+
+      // Universal-ish SMS link (works on most mobiles; desktop may open default SMS app if available)
+      const smsLink = `sms:${phone}?&body=${encodeURIComponent(msg)}`;
+      window.location.href = smsLink;
+    });
+  </script>
+</body>
+</html>
